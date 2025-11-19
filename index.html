@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Baby ❤️</title>
+<style>
+    body {
+        background: #ffe6f2;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 80px;
+    }
+    #question {
+        font-size: 26px;
+        color: #ff2975;
+        margin-bottom: 40px;
+    }
+    .btn {
+        padding: 14px 30px;
+        margin: 15px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        color: white;
+    }
+    #yes { background: #ff4d88; }
+    #no { background: #333; position: relative; }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Do you love me? ❤️</h1>
+
+<button id="yes" class="btn" onclick="nextQuestion()">Yes</button>
+<button id="no" class="btn" onclick="noClicked()">No</button>
+
+<script>
+let step = 0;
+
+let questions = [
+    "Do you love me? ❤️",
+    "Plzz think again! ☹️",
+    "Ek aur baar soch lo! 😭",
+    "Baby maan jao na! Kitna bhav khaogi 😭🥺"
+];
+
+function nextQuestion() {
+    step++;
+
+    // Agar last step cross ho gaya → final message show
+    if (step >= questions.length) {
+        document.body.innerHTML = "<h1 style='color:#ff2975'>Yayyy! I love you too baby ❤️😘</h1>";
+        return;
+    }
+
+    document.getElementById("question").innerText = questions[step];
+}
+
+// NO button logic
+function noClicked() {
+
+    // ❌ Pichle 3 NO par → bas next question
+    if (step < 3) {
+        nextQuestion();
+        return;
+    }
+
+    // ✔️ LAST question walé NO par → button bhaagega
+    let noBtn = document.getElementById("no");
+    noBtn.style.position = "absolute";
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
